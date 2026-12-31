@@ -49,5 +49,4 @@ public class Travel {
         this.incomeOutcome = this.totalTravelDiscounted - this.travelExpenses;
         this.travelTotal = this.companyAdvance - this.companyRealPay;
     }
-
 }
