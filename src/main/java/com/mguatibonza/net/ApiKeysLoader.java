@@ -28,6 +28,9 @@ public class ApiKeysLoader {
     public static void saveOpenRouteServices(String apiKey) throws IOException {
         Files.createDirectories(CONFIG_PATH.getParent());
         Properties props = new Properties();
+        try (FileReader in = new FileReader(CONFIG_PATH.toFile())){
+            props.load(in);
+        }
         props.setProperty("ORS_API_KEY", apiKey);
         try (FileWriter out = new FileWriter(CONFIG_PATH.toFile())) {
             props.store(out, "Configuracion local");
@@ -51,6 +54,9 @@ public class ApiKeysLoader {
     public static void saveDynamo(String apiKey) throws IOException {
         Files.createDirectories(CONFIG_PATH.getParent());
         Properties props = new Properties();
+        try (FileReader in = new FileReader(CONFIG_PATH.toFile())){
+            props.load(in);
+        }
         props.setProperty("DYNAMO_API_KEY", apiKey);
         try (FileWriter out = new FileWriter(CONFIG_PATH.toFile())) {
             props.store(out, "Configuracion local");
